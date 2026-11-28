@@ -86,6 +86,14 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
         "chesscom": [("puzzle", "puzzle"), ("puzzle-random", "puzzle/random")],
         "nba": [("games", "games"), ("standings", "standings")],
         "faceit": [("games", "games"), ("leaderboard", "leaderboard")],
+        "mlb": [("discovery", "discovery"), ("game", "game")],
+        "yahoo-sports": [("dropdown-catalog", "dropdown-catalog"), ("game", "game")],
+        "yahoo-finance": [("calendars", "calendars"), ("industries", "industries")],
+        "draftkings": [("casino-directory", "casino/directory"), ("casino-slots-guide", "casino/slots-guide")],
+        "rottentomatoes": [("browse-filters", "browse/filters"), ("browse-movies", "browse/movies")],
+        "x": [("trending", "trending"), ("post", "post/{id}")],
+        "instagram": [("profile", "profile/{username}"), ("post", "post/{id}/{post_id}")],
+        "linkedin": [("company", "company/{id}"), ("product-categories", "product/categories")],
         "amazon": [("search", "search"), ("product", "product")],
         "imdb": [("search", "search"), ("charts", "charts")],
         "google": [("news", "news"), ("suggest", "suggest")],
@@ -108,6 +116,8 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
             "opendota", "cricbuzz", "gosugamers", "lolesports", "vlr", "bo3",
             "modrinth", "openligadb", "speedrun",
             "fortnite", "lichess", "liquipedia", "chesscom", "nba", "faceit",
+            "mlb", "yahoo-sports", "yahoo-finance", "draftkings", "rottentomatoes",
+            "x", "instagram", "linkedin",
         }:
             operation["parameters"] = [
                 {"name": "q", "in": "query", "type": "string", "required": False},
@@ -128,6 +138,24 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
                     ]
                 else:
                     operation.pop("parameters", None)
+            if (platform, suffix) == ("x", "post"):
+                operation["parameters"] = [
+                    {"name": "id", "in": "path", "type": "string", "required": True},
+                    {"name": "username", "in": "query", "type": "string", "required": False},
+                ]
+            if (platform, suffix) == ("instagram", "profile"):
+                operation["parameters"] = [
+                    {"name": "username", "in": "path", "type": "string", "required": True},
+                ]
+            if (platform, suffix) == ("instagram", "post"):
+                operation["parameters"] = [
+                    {"name": "id", "in": "path", "type": "string", "required": True},
+                    {"name": "post_id", "in": "path", "type": "string", "required": True},
+                ]
+            if (platform, suffix) == ("linkedin", "company"):
+                operation["parameters"] = [
+                    {"name": "id", "in": "path", "type": "string", "required": True},
+                ]
         if (platform, suffix) == ("ebay", "seller"):
             operation["parameters"][0]["name"] = "seller"
         if (platform, suffix) in {("google", "news"), ("ebay", "seller")}:

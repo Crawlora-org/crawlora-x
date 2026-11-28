@@ -201,12 +201,17 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
     test_operation = model.meta[json.loads(values["test_operation_id"])]
     values["path_encoding_assertion"] = (
         '            assertTrue(seenUri.get().contains("path%20%2Fone"), "path values should be URL encoded");'
-        if any(param.get("in") == "path" for param in test_operation["params"])
+        if any(param.get("in") == "path" and not param.get("enum") for param in test_operation["params"])
         else "            // This operation has no path parameters to encode."
     )
     values["query_encoding_assertion"] = (
         '            assertTrue(seenUri.get().contains("%26"), "query values should be URL encoded");'
-        if any(param.get("in") == "query" for param in test_operation["params"])
+        if any(
+            param.get("in") == "query"
+            and param.get("type", "string") == "string"
+            and not param.get("enum")
+            for param in test_operation["params"]
+        )
         else "            // This operation has no query parameters to encode."
     )
     aliases = {op_id: method for group in model.groups.values() for method, op_id in group.items()}
@@ -305,7 +310,11 @@ def _sample_param_map(params: list[dict[str, Any]], *, special_query: bool = Fal
         if param.get("in") not in {"path", "query"} or param.get("name", "").lower() == "x-api-key":
             continue
         if param.get("required"):
-            values[param["name"]] = "path /one" if special_query and param.get("in") == "path" else _sample_value(param)
+            values[param["name"]] = (
+                "path /one"
+                if special_query and param.get("in") == "path" and not param.get("enum")
+                else _sample_value(param)
+            )
     if special_query:
         query = next(
             (param for param in params if param.get("in") == "query" and not param.get("enum")

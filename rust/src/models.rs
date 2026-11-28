@@ -35,7 +35,11 @@ pub struct ModelXMetrics {
 pub struct ModelXPost {
     #[serde(rename = "author", default, skip_serializing_if = "Option::is_none")]
     pub author: Option<ModelXUser>,
-    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -55,15 +59,27 @@ pub struct ModelXPost {
 pub struct ModelXPostDetail {
     #[serde(rename = "author", default, skip_serializing_if = "Option::is_none")]
     pub author: Option<ModelXUser>,
-    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at: Option<String>,
     #[serde(rename = "hashtags", default, skip_serializing_if = "Option::is_none")]
     pub hashtags: Option<Vec<String>>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "in_reply_to_post_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "in_reply_to_post_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub in_reply_to_post_id: Option<String>,
-    #[serde(rename = "in_reply_to_username", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "in_reply_to_username",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub in_reply_to_username: Option<String>,
     #[serde(rename = "is_reply", default, skip_serializing_if = "Option::is_none")]
     pub is_reply: Option<bool>,
@@ -75,7 +91,11 @@ pub struct ModelXPostDetail {
     pub mentions: Option<Vec<String>>,
     #[serde(rename = "metrics", default, skip_serializing_if = "Option::is_none")]
     pub metrics: Option<ModelXPostDetailMetrics>,
-    #[serde(rename = "possibly_sensitive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "possibly_sensitive",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub possibly_sensitive: Option<bool>,
     #[serde(rename = "quoted", default, skip_serializing_if = "Option::is_none")]
     pub quoted: Option<ModelXPostQuote>,
@@ -111,7 +131,11 @@ pub struct ModelXPostDetailMetrics {
 pub struct ModelXPostMedia {
     #[serde(rename = "alt_text", default, skip_serializing_if = "Option::is_none")]
     pub alt_text: Option<String>,
-    #[serde(rename = "duration_ms", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "duration_ms",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub duration_ms: Option<i64>,
     #[serde(rename = "height", default, skip_serializing_if = "Option::is_none")]
     pub height: Option<i64>,
@@ -133,7 +157,11 @@ pub struct ModelXPostMedia {
 pub struct ModelXPostQuote {
     #[serde(rename = "author", default, skip_serializing_if = "Option::is_none")]
     pub author: Option<ModelXUser>,
-    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -147,31 +175,71 @@ pub struct ModelXPostQuote {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelXProfile {
-    #[serde(rename = "affiliate_label", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "affiliate_label",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub affiliate_label: Option<String>,
-    #[serde(rename = "avatar_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "avatar_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub avatar_url: Option<String>,
-    #[serde(rename = "banner_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "banner_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub banner_url: Option<String>,
     #[serde(rename = "bio_urls", default, skip_serializing_if = "Option::is_none")]
     pub bio_urls: Option<Vec<String>>,
-    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "email", default, skip_serializing_if = "Option::is_none")]
     pub email: Option<String>,
-    #[serde(rename = "external_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "external_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub external_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "is_blue_verified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_blue_verified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_blue_verified: Option<bool>,
-    #[serde(rename = "is_default_profile_image", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_default_profile_image",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_default_profile_image: Option<bool>,
-    #[serde(rename = "is_protected", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_protected",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_protected: Option<bool>,
-    #[serde(rename = "is_unavailable", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_unavailable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_unavailable: Option<bool>,
     #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
@@ -183,7 +251,11 @@ pub struct ModelXProfile {
     pub url: Option<String>,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
-    #[serde(rename = "verified_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verified_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verified_type: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -195,7 +267,11 @@ pub struct ModelXProfileHighlights {
     pub count: Option<i64>,
     #[serde(rename = "has_more", default, skip_serializing_if = "Option::is_none")]
     pub has_more: Option<bool>,
-    #[serde(rename = "next_cursor", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "next_cursor",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub next_cursor: Option<String>,
     #[serde(rename = "posts", default, skip_serializing_if = "Option::is_none")]
     pub posts: Option<Vec<ModelXPost>>,
@@ -247,7 +323,11 @@ pub struct ModelXTrend {
     pub promoted: Option<bool>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<String>,
-    #[serde(rename = "tweet_volume", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "tweet_volume",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub tweet_volume: Option<i64>,
     #[serde(rename = "url", default, skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -259,13 +339,25 @@ pub struct ModelXTrend {
 pub struct ModelXTrendLocation {
     #[serde(rename = "country", default, skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
-    #[serde(rename = "country_code", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "country_code",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub country_code: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "parent_woeid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "parent_woeid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub parent_woeid: Option<i64>,
-    #[serde(rename = "place_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "place_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub place_type: Option<String>,
     #[serde(rename = "woeid", default, skip_serializing_if = "Option::is_none")]
     pub woeid: Option<i64>,
@@ -299,7 +391,11 @@ pub struct ModelXTrends {
     pub as_of: Option<String>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "created_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "created_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub created_at: Option<String>,
     #[serde(rename = "location", default, skip_serializing_if = "Option::is_none")]
     pub location: Option<ModelXTrendLocation>,
@@ -311,15 +407,31 @@ pub struct ModelXTrends {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelXUser {
-    #[serde(rename = "avatar_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "avatar_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub avatar_url: Option<String>,
-    #[serde(rename = "banner_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "banner_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub banner_url: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "is_blue_verified", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_blue_verified",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_blue_verified: Option<bool>,
-    #[serde(rename = "is_protected", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "is_protected",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub is_protected: Option<bool>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
