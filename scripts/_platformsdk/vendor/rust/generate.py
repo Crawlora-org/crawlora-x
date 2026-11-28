@@ -441,7 +441,10 @@ def render_services(model: core.Model, names: dict[str, str]) -> str:
                     f"        params: {params_type},\n"
                     "    ) -> Result<ApiResponse, Error> {"
                 )
-            if len("        " + call) > 100:
+            # Rustfmt's default function-call heuristic wraps these chained
+            # calls well before max_width. Match that threshold here so new
+            # long operation IDs do not make freshly generated crates fail CI.
+            if len("        " + call) > 60:
                 body = [
                     "        self.inner",
                     "            .call(",

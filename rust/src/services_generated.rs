@@ -83,41 +83,89 @@ pub struct XApi {
 
 impl XApi {
     pub async fn post(&self, params: XpostParams) -> Result<ApiResponse, Error> {
-        self.inner.call("x-post", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-post",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn post_detail(&self, params: XpostDetailParams) -> Result<ApiResponse, Error> {
-        self.inner.call("x-post-detail", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-post-detail",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn profile(&self, params: XprofileParams) -> Result<ApiResponse, Error> {
-        self.inner.call("x-profile", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-profile",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn profile_highlights(
         &self,
         params: XprofileHighlightsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("x-profile-highlights", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-profile-highlights",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn profile_posts(&self, params: XprofilePostsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("x-profile-posts", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-profile-posts",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn trending(&self, params: XtrendingParams) -> Result<ApiResponse, Error> {
-        self.inner.call("x-trending", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-trending",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn trends(&self, params: XtrendsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("x-trends", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-trends",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn trends_locations(
         &self,
         params: XtrendsLocationsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("x-trends-locations", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "x-trends-locations",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
 }
