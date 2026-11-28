@@ -53,8 +53,8 @@ def schema_ref_name(schema):
 
 
 def py_literal(value):
-    """Render a Literal string with Python's standard escaping."""
-    return repr(str(value))
+    """Render a Literal scalar with Python's standard escaping."""
+    return repr(value)
 
 
 def py_enum_type(values):

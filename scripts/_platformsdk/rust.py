@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from typing import Any
@@ -241,3 +242,14 @@ def emit(root: Path, config: dict[str, Any], spec: dict[str, Any], assets: Path)
     changelog = root / "CHANGELOG.md"
     if changelog.is_file():
         shutil.copyfile(changelog, rust_root / "CHANGELOG.md")
+
+    rustfmt = shutil.which("rustfmt")
+    if rustfmt:
+        sources = sorted(str(path) for path in rust_root.rglob("*.rs"))
+        if sources:
+            subprocess.run(
+                [rustfmt, "--edition", "2021", *sources],
+                check=True,
+                capture_output=True,
+                text=True,
+            )

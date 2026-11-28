@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            x: XApi { inner: Arc::clone(&inner) },
+            x: XApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -84,31 +86,19 @@ pub struct XApi {
 impl XApi {
     pub async fn post(&self, params: XpostParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-post",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-post", &params, RequestOptions::default())
             .await
     }
 
     pub async fn post_detail(&self, params: XpostDetailParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-post-detail",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-post-detail", &params, RequestOptions::default())
             .await
     }
 
     pub async fn profile(&self, params: XprofileParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-profile",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-profile", &params, RequestOptions::default())
             .await
     }
 
@@ -117,41 +107,25 @@ impl XApi {
         params: XprofileHighlightsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-profile-highlights",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-profile-highlights", &params, RequestOptions::default())
             .await
     }
 
     pub async fn profile_posts(&self, params: XprofilePostsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-profile-posts",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-profile-posts", &params, RequestOptions::default())
             .await
     }
 
     pub async fn trending(&self, params: XtrendingParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-trending",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-trending", &params, RequestOptions::default())
             .await
     }
 
     pub async fn trends(&self, params: XtrendsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-trends",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-trends", &params, RequestOptions::default())
             .await
     }
 
@@ -160,12 +134,7 @@ impl XApi {
         params: XtrendsLocationsParams,
     ) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "x-trends-locations",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("x-trends-locations", &params, RequestOptions::default())
             .await
     }
-
 }

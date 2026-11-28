@@ -524,7 +524,7 @@ def _validate_required_params(operation: Mapping[str, Any], params: Mapping[str,
 def _validate_enum_params(operation: Mapping[str, Any], params: Mapping[str, Any]) -> None:
     for location in ("queryParams", "formParams"):
         for parameter in operation.get(location, []):
-            enum_values = parameter.get("enum") or []
+            enum_values = [_stringify_param(item) for item in (parameter.get("enum") or [])]
             value = params.get(parameter["name"])
             if not enum_values or _is_missing(value):
                 continue
