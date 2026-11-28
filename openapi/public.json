@@ -1,0 +1,1097 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "x.Metrics": {
+      "properties": {
+        "bookmarks": {
+          "type": "integer"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "replies": {
+          "type": "integer"
+        },
+        "reposts": {
+          "type": "integer"
+        },
+        "views": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "x.Post": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/x.User"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/x.Metrics"
+        },
+        "quoted": {
+          "$ref": "#/definitions/x.PostQuote"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.PostDetail": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/x.User"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "hashtags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "in_reply_to_post_id": {
+          "type": "string"
+        },
+        "in_reply_to_username": {
+          "type": "string"
+        },
+        "is_reply": {
+          "type": "boolean"
+        },
+        "lang": {
+          "description": "Lang is the upstream BCP-47 language tag, when X supplies one.",
+          "type": "string"
+        },
+        "media": {
+          "items": {
+            "$ref": "#/definitions/x.PostMedia"
+          },
+          "type": "array"
+        },
+        "mentions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "metrics": {
+          "$ref": "#/definitions/x.PostDetailMetrics"
+        },
+        "possibly_sensitive": {
+          "description": "PossiblySensitive mirrors X's own media-sensitivity flag.",
+          "type": "boolean"
+        },
+        "quoted": {
+          "$ref": "#/definitions/x.PostQuote"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "x.PostDetailMetrics": {
+      "properties": {
+        "bookmarks": {
+          "type": "integer"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "quotes": {
+          "type": "integer"
+        },
+        "replies": {
+          "type": "integer"
+        },
+        "reposts": {
+          "type": "integer"
+        },
+        "views": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "x.PostMedia": {
+      "properties": {
+        "alt_text": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "media_url": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "video_url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "x.PostQuote": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/x.User"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.Profile": {
+      "properties": {
+        "affiliate_label": {
+          "description": "AffiliateLabel is the small highlighted-affiliation badge X shows next\nto the display name (e.g. \"Prime Video\" for an account run on behalf\nof that brand). Distinct from VerifiedType; empty when the account has\nno highlighted affiliation.",
+          "type": "string"
+        },
+        "avatar_url": {
+          "type": "string"
+        },
+        "banner_url": {
+          "type": "string"
+        },
+        "bio_urls": {
+          "description": "BioURLs are links written inside the bio, expanded from their t.co form.\nDistinct from ExternalURL, which is the single profile-header link.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "email": {
+          "description": "Email is an address the account self-published in its own bio text. It is\nonly ever extracted, never inferred or de-obfuscated. Empty for the vast\nmajority of profiles.",
+          "type": "string"
+        },
+        "external_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_blue_verified": {
+          "type": "boolean"
+        },
+        "is_default_profile_image": {
+          "description": "IsDefaultProfileImage marks accounts still on the placeholder avatar --\na strong shell/abandoned-account signal.",
+          "type": "boolean"
+        },
+        "is_protected": {
+          "type": "boolean"
+        },
+        "is_unavailable": {
+          "type": "boolean"
+        },
+        "location": {
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/definitions/x.ProfileMetrics"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "verified_type": {
+          "description": "VerifiedType distinguishes the flavour of verification (e.g. \"Business\",\n\"Government\"); empty for ordinary/blue accounts.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.ProfileHighlights": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "next_cursor": {
+          "description": "NextCursor is the opaque cursor for the next page. Empty when X did not\nreturn a bottom cursor, which happens on the last page.",
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/x.Post"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.ProfileMetrics": {
+      "properties": {
+        "followers": {
+          "type": "integer"
+        },
+        "following": {
+          "type": "integer"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "listed": {
+          "description": "Listed is how many curated lists include this account -- the best\nauthority proxy in the payload. Media/Likes are activity signals.\nOnly the syndication source populates these; the x.com page parser\nleaves them zero.",
+          "type": "integer"
+        },
+        "media": {
+          "type": "integer"
+        },
+        "posts": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "x.ProfilePosts": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/x.Post"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.Trend": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "promoted": {
+          "description": "Promoted marks a promoted trend. Promoted entries also appear in the\nsame list; callers that want organic topics only can filter on this.",
+          "type": "boolean"
+        },
+        "query": {
+          "description": "Query is the search query X links the trend to, when it supplies one.",
+          "type": "string"
+        },
+        "tweet_volume": {
+          "description": "TweetVolume is X's own volume estimate for the trend. X returns null for\nmost trends now, so this stays a pointer and is omitted when absent.",
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.TrendLocation": {
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_woeid": {
+          "type": "integer"
+        },
+        "place_type": {
+          "type": "string"
+        },
+        "woeid": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "x.TrendLocations": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "locations": {
+          "items": {
+            "$ref": "#/definitions/x.TrendLocation"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "x.Trending": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/x.Post"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "x.Trends": {
+      "properties": {
+        "as_of": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/definitions/x.TrendLocation"
+        },
+        "trends": {
+          "items": {
+            "$ref": "#/definitions/x.Trend"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "x.User": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "banner_url": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_blue_verified": {
+          "type": "boolean"
+        },
+        "is_protected": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.postDetailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.PostDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.postResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.Post"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.profileHighlightsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.ProfileHighlights"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.profilePostsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.ProfilePosts"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.profileResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.Profile"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.trendLocationsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.TrendLocations"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.Trending"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "x.trendsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/x.Trends"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/x/post/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a public X post by numeric post id, including author, text, visible metrics, and a quoted post preview when present.",
+        "operationId": "x-post",
+        "parameters": [
+          {
+            "description": "X post id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "2071148560779976947"
+          },
+          {
+            "description": "Expected author username. When provided, mismatched authors return 404.",
+            "in": "query",
+            "name": "username",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped post payload",
+            "schema": {
+              "$ref": "#/definitions/x.postResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Post not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve an X post",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/post/{id}/detail": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the rich public payload for one X post: full text (including long-form note text), creation time, language, author, complete interaction counts (replies, reposts, likes, bookmarks, quotes, views), media attachments with dimensions and video URLs, hashtags, mentions, expanded URLs, and a quoted-post preview. Use this when `x_post`'s smaller page-parsed payload is not enough; it reads the same public post X's logged-out client receives and does not require login.",
+        "operationId": "x-post-detail",
+        "parameters": [
+          {
+            "description": "X post id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "2120606353953587303"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped post detail payload",
+            "schema": {
+              "$ref": "#/definitions/x.postDetailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid post id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Post not found or unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve full public X post detail",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/profile/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the public profile of an X account by `username`, with or without a leading `@`: name, description, location, avatar and banner images, creation date, verification flags, and `metrics` for followers, following, posts, likes, listed and media. `verified_type` and `affiliate_label` appear only when the account has them. Returns 404 when the profile is not public.",
+        "operationId": "x-profile",
+        "parameters": [
+          {
+            "description": "X username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "Ansel_Flipradio"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile payload",
+            "schema": {
+              "$ref": "#/definitions/x.profileResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Retrieve an X profile",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/profile/{username}/highlights": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of an X profile's curated `highlights` timeline: the posts X selects for the profile's Highlights area, not the chronological timeline. This feed is curated rather than real-time and can lag the profile's newest posts. Pass `next_cursor` back as `cursor` to fetch the next page; a page with `has_more: false` and no `next_cursor` is the end of the list.",
+        "operationId": "x-profile-highlights",
+        "parameters": [
+          {
+            "description": "X username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "openai"
+          },
+          {
+            "description": "Maximum posts returned per page. Defaults to 20 and must be 1-50.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous page's next_cursor.",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped highlights payload",
+            "schema": {
+              "$ref": "#/definitions/x.profileHighlightsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found or highlights unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public X profile highlights",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/profile/{username}/posts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns posts present in the first public profile page payload for an X username. The endpoint does not paginate replies, media-only tabs, or search results.",
+        "operationId": "x-profile-posts",
+        "parameters": [
+          {
+            "description": "X username",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "Ansel_Flipradio"
+          },
+          {
+            "description": "Maximum posts returned from the first page payload. Defaults to 20 and must be 1-50.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped profile posts payload",
+            "schema": {
+              "$ref": "#/definitions/x.profilePostsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Missing or invalid parameters",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Profile not found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public X profile posts",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/trending": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the posts in X's logged-out trending timeline, newest first as X serves them. This is a post feed, not a trends/topic list: the payload carries no trend names, ranks, or categories. X returns one fixed set per call (no pagination cursor) and may include fewer than twenty posts.",
+        "operationId": "x-trending",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped trending posts payload",
+            "schema": {
+              "$ref": "#/definitions/x.trendingResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public X trending posts",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/trends": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns X's trending topics for one WOEID location: each trend's name, the search query and URL X links it to, whether it is promoted, and X's tweet-volume estimate when X supplies one. This is the topics list that complements `x_trending` (which returns posts); it is not a paginated search. `woeid` defaults to `1` (Worldwide); discover the complete accepted value space with `x_trends_locations`. X returns one fixed set per call (no cursor) with up to fifty trends, and `tweet_volume` is null for many trends.",
+        "operationId": "x-trends",
+        "parameters": [
+          {
+            "description": "X trends location WOEID. Defaults to 1 (Worldwide); use x_trends_locations to list valid values.",
+            "in": "query",
+            "name": "woeid",
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped trends payload",
+            "schema": {
+              "$ref": "#/definitions/x.trendsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid or unknown WOEID",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Location not found upstream",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List X trending topics for a location",
+        "tags": [
+          "x"
+        ]
+      }
+    },
+    "/x/trends/locations": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Without coordinates, returns X's complete trends location catalog: each location's name, WOEID, place type, parent WOEID, country and ISO country code. Pass those WOEIDs to `x_trends` for that location's trending topics. With both `lat` and `long`, resolves the single nearest catalog location instead of listing the catalog; both coordinates are required together.",
+        "operationId": "x-trends-locations",
+        "parameters": [
+          {
+            "description": "Latitude (-90 to 90) for nearest-location resolution; requires long.",
+            "in": "query",
+            "name": "lat",
+            "type": "number",
+            "x-example": 37.77
+          },
+          {
+            "description": "Longitude (-180 to 180) for nearest-location resolution; requires lat.",
+            "in": "query",
+            "name": "long",
+            "type": "number",
+            "x-example": -122.42
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "Wrapped location catalog or nearest match",
+            "schema": {
+              "$ref": "#/definitions/x.trendLocationsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Invalid coordinates or only one of lat/long",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Upstream error or parser drift",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List or resolve X trends locations",
+        "tags": [
+          "x"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "x"
+    }
+  ]
+}

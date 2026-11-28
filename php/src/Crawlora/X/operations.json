@@ -1,0 +1,296 @@
+{
+  "platform": "x",
+  "operationCount": 8,
+  "operationIds": [
+    "x-post",
+    "x-post-detail",
+    "x-profile",
+    "x-profile-highlights",
+    "x-profile-posts",
+    "x-trending",
+    "x-trends",
+    "x-trends-locations"
+  ],
+  "methods": {
+    "post": "x-post",
+    "post_detail": "x-post-detail",
+    "profile": "x-profile",
+    "profile_highlights": "x-profile-highlights",
+    "profile_posts": "x-profile-posts",
+    "trending": "x-trending",
+    "trends": "x-trends",
+    "trends_locations": "x-trends-locations"
+  },
+  "operations": {
+    "x-post": {
+      "id": "x-post",
+      "method": "GET",
+      "path": "/x/post/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "username",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "X post id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "2071148560779976947"
+        },
+        {
+          "description": "Expected author username. When provided, mismatched authors return 404.",
+          "in": "query",
+          "name": "username",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-post-detail": {
+      "id": "x-post-detail",
+      "method": "GET",
+      "path": "/x/post/{id}/detail",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "X post id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "2120606353953587303"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-profile": {
+      "id": "x-profile",
+      "method": "GET",
+      "path": "/x/profile/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "X username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "Ansel_Flipradio"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-profile-highlights": {
+      "id": "x-profile-highlights",
+      "method": "GET",
+      "path": "/x/profile/{username}/highlights",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "X username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "openai"
+        },
+        {
+          "description": "Maximum posts returned per page. Defaults to 20 and must be 1-50.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous page's next_cursor.",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-profile-posts": {
+      "id": "x-profile-posts",
+      "method": "GET",
+      "path": "/x/profile/{username}/posts",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "X username",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "Ansel_Flipradio"
+        },
+        {
+          "description": "Maximum posts returned from the first page payload. Defaults to 20 and must be 1-50.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-trending": {
+      "id": "x-trending",
+      "method": "GET",
+      "path": "/x/trending",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-trends": {
+      "id": "x-trends",
+      "method": "GET",
+      "path": "/x/trends",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "woeid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "X trends location WOEID. Defaults to 1 (Worldwide); use x_trends_locations to list valid values.",
+          "in": "query",
+          "name": "woeid",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "x-trends-locations": {
+      "id": "x-trends-locations",
+      "method": "GET",
+      "path": "/x/trends/locations",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "long",
+          "in": "query",
+          "type": "number"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude (-90 to 90) for nearest-location resolution; requires long.",
+          "in": "query",
+          "name": "lat",
+          "type": "number",
+          "x-example": 37.77
+        },
+        {
+          "description": "Longitude (-180 to 180) for nearest-location resolution; requires lat.",
+          "in": "query",
+          "name": "long",
+          "type": "number",
+          "x-example": -122.42
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/x",
+  "description": "Crawlora X API client with 8 endpoints for post search and details, profile information, highlights, and public timeline data",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "x",
+    "x-api",
+    "x-scraper",
+    "x-data",
+    "x-post-search-details",
+    "x-profile-information",
+    "x-highlights",
+    "x-public-timeline-data"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\X\\": "src/Crawlora/X/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\X\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-x",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-php-api-docs"
+  }
+}
