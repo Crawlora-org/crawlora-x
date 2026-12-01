@@ -2,6 +2,8 @@
 
 This Ruby gem calls Crawlora's hosted X API at `https://api.crawlora.net/api/v1`. It exposes 8 endpoints covering post search and details, profile information, highlights, and public timeline data; it does not call or scrape X directly. Requests require your Crawlora API key and use your account's service plan.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-ruby-playground) · [Sign up](https://crawlora.net/signup?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-ruby-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-ruby-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-ruby-pricing)
+
 ## Install
 
 ```ruby

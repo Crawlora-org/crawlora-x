@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/x",
   "version": "0.1.0",
-  "description": "Crawlora X API client with 8 endpoints for post search and details, profile information, highlights, and public timeline data",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted X API. Access post search and details, profile information, highlights, and public timeline data.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-x/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "x", "x-api", "x-scraper", "x-data", "x-post-search-details", "x-profile-information", "x-highlights", "x-public-timeline-data"],

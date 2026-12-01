@@ -8,7 +8,7 @@
   <version>0.1.0</version>
   <packaging>jar</packaging>
   <name>Crawlora X Java Client</name>
-  <description>Java client for Crawlora's hosted X API, with post search and details, profile information, highlights, and public timeline data. Requires a Crawlora API key.</description>
+  <description>Java client for Crawlora's hosted X API. Access post search and details, profile information, highlights, and public timeline data. Requires a Crawlora API key.</description>
   <url>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=x-java-homepage</url>
   <licenses><license><name>MIT License</name><url>https://opensource.org/licenses/MIT</url><distribution>repo</distribution></license></licenses>
   <developers><developer><name>Crawlora</name><organization>Crawlora</organization><organizationUrl>https://crawlora.net/?utm_source=maven-central&amp;utm_medium=referral&amp;utm_campaign=platform-clients&amp;utm_content=x-java-organization-homepage</organizationUrl></developer></developers>
