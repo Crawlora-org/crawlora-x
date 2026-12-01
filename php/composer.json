@@ -1,6 +1,6 @@
 {
   "name": "crawlora/x",
-  "description": "Crawlora X API client with 8 endpoints for post search and details, profile information, highlights, and public timeline data",
+  "description": "PHP client for Crawlora's hosted X API. Access post search and details, profile information, highlights, and public timeline data.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -39,6 +39,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-x",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=x-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-x/blob/main/php/README.md"
   }
 }
